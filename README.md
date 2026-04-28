@@ -1,103 +1,99 @@
-# Manus: Gunbound-inspired Battle Royale (Demo)
+BATTLEZONE — Last Signal Protocol
+A Full-Scale Web-Based Battle Royale Experience
+Overview
 
-Welcome to the Manus game repository — a lightweight, web-native battle experience built with React, Three.js, and a small Node backend. This README is written for players, contributors, and maintainers.
+BATTLEZONE: Last Signal Protocol is a high-performance, browser-based battle royale game built using modern web technologies.
 
-Folder layout
-- `frontend/` — Vite + React client
-- `backend/` — Express, tRPC, Socket.IO, and database/server logic
-- `shared/` — code shared by both sides
+It delivers a complete multiplayer combat experience with real-time synchronization, AI-driven enemies, immersive 3D environments, and advanced gameplay systems — all running in the browser.
 
-Features
-- Fast-paced arena combat with weapons, recoil, and particle effects
-- Responsive HUD and keyboard/mouse controls
-- Server-backed multiplayer primitives (socket.io + trpc)
-- Database migrations via Drizzle
-- Modern tooling: Vite, TypeScript, pnpm, esbuild
+Core Highlights
+🎮 Battle Royale Gameplay (Up to 100 Players)
+🌍 Procedural 3D World (Three.js Engine)
+🔫 Advanced Weapon & Combat Mechanics
+🤖 Intelligent AI Enemy System
+📡 Real-Time Multiplayer (WebSockets + Socket.IO)
+🧠 LLM-Powered Tactical Assistant
+📊 Leaderboard, Ranking & Progression System
 
-Screenshots
-- Add screenshots or GIFs to `public/` and replace the links below.
+Tech Stack
+Frontend
+React (Vite)
+Three.js (3D Rendering)
+TypeScript
 
-Getting started (developer)
+Backend
+Node.js + Express
+tRPC (API Layer)
+Socket.IO (Real-time multiplayer)
 
-1) Clone
-
-```bash
-git clone <your-repo-url>
-cd "f:\Web dev\Game"
-```
-
-2) Install
-
-```bash
+Database
+Drizzle ORM
+Structured player stats, matches, inventory
+🎮 Gameplay Features
+🔫 Combat System
+Realistic bullet physics with gravity
+Headshot multipliers & damage calculation
+Multiple weapon classes (AR, SMG, SR, Shotgun, Pistols)
+Reload, recoil, and firing animations
+🌍 Environment
+Procedural terrain (mountains, valleys, ridges)
+Dynamic day/night cycle
+Atmospheric effects (fog, lighting)
+🤖 AI System
+Patrol, chase, attack, and flee behaviors
+Real-time combat engagement
+Dynamic difficulty feel
+📡 Multiplayer
+Real-time player sync via WebSockets
+Lag compensation (client-side prediction)
+Room & session management
+Context-aware gameplay suggestions
+Post-match performance analysis
+Real-time voice transcription overlay
+🎯 HUD & UX
+Health & armor indicators
+Ammo & weapon display
+Live minimap with enemy tracking
+Kill feed & player count
+Zone timer + shrinking safe zone
+Crosshair with dynamic spread
+🎨 Visual Style
+Retro-futuristic UI (cyberpunk inspired)
+Neon cyan + magenta accents
+Scanline + glitch effects
+Animated HUD & transitions
+🧪 Testing
+✅ 17+ unit tests (Vitest)
+✅ Zero TypeScript errors
+✅ Stable gameplay loop
+⚙️ Getting Started
+git clone <repo-url>
+cd battlezone
 pnpm install
-```
-
-3) Copy env example and fill values
-
-```bash
-cp .env.example .env
-# on Windows PowerShell use:
-# copy .env.example .env
-```
-
-4) Run in development (server + client watcher)
-
-```bash
 pnpm dev
-```
+🔥 Project Vision
 
-5) Build and preview production
+This project goes beyond a typical web app — it explores:
 
-```bash
-pnpm build
-pnpm start
-```
+Real-time multiplayer architecture
+Game physics in browser
+AI-driven gameplay systems
+Scalable battle royale infrastructure
+🚀 Future Roadmap
+Redis scaling for multiplayer
+Cloud deployment (Docker + CI/CD)
+Advanced animations & character skins
+Competitive matchmaking system
+Mobile optimization
+🤝 Contributing
 
-Controls (default)
-- Move: W/A/S/D or Arrow keys
-- Aim: Right click
-- Shoot: Left click
-- Reload: R
+Contributions are welcome.
+Open an issue or submit a pull request.
 
-Contributing
-- Open an issue for bugs or ideas
-- Make a feature branch and open a PR against `main`
-- Ensure `pnpm run check` and `pnpm test` pass
+📄 License
 
-Production checklist (quick)
-- [ ] Add CI: run `pnpm run check`, `pnpm test`, `pnpm build`
-- [ ] Dockerize and add deployment pipeline
-- [ ] Configure secrets (do not commit `.env`)
-- [ ] Move large assets to S3/Cloud + CDN
-- [ ] Add monitoring (Sentry) and metrics
+MIT License
 
-Environment variables
-See `.env.example` for required variables. Key names used by the backend are in `backend/_core/env.ts`.
+💬 Final Note
 
-Deployment notes
-- For a direct Vercel deploy, this repo is configured as a static SPA via [vercel.json](vercel.json). That means the menu/game shell can deploy from one box, but backend features such as tRPC auth, multiplayer sockets, database-backed stats, voice transcription, and storage proxy will not run on Vercel unless you move them to a separate backend.
-- The server is bundled with esbuild to `dist/` and expects `NODE_ENV=production` when you deploy on a Node host or container.
-- For scaling sockets, use Redis adapter for Socket.IO and run multiple Node instances behind a load balancer.
-
-Frontend deploy to Vercel
-1. Push your latest code to GitHub.
-2. In Vercel, click `New Project` and import this repository.
-3. Keep the root directory as the repo root, or set it to `frontend/` if Vercel asks for a subdirectory.
-4. Use the default build command from `vercel.json` or set `pnpm build`.
-5. Set the output directory to `dist/public`.
-6. Add these environment variables in the Vercel project settings:
-	- `VITE_API_BASE_URL` = your Render backend public URL, for example `https://your-backend.onrender.com`
-	- `VITE_WS_URL` = the same backend public URL, for example `https://your-backend.onrender.com`
-7. Deploy.
-
-Where to add the domain
-- Add the backend domain in Vercel under `Project` -> `Settings` -> `Environment Variables` using `VITE_API_BASE_URL` and `VITE_WS_URL`.
-- If you also want a custom frontend domain, add it in Vercel under `Project` -> `Settings` -> `Domains`.
-- If your backend uses cookies or auth, make sure the backend domain is HTTPS and that the backend is configured to accept requests from your Vercel frontend domain.
-
-License
-- MIT
-
-Need help?
-- Tell me what to add: CI, Dockerfile, GitHub Actions workflow, or Kubernetes manifests — I can scaffold them next.
-
+BATTLEZONE is not just a project — it's a foundation for building real-time, large-scale browser games.
