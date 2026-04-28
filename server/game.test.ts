@@ -191,7 +191,7 @@ describe("player.updateLoadout", () => {
 // ─── Weapon Config Validation ─────────────────────────────────────────────────
 describe("Weapon configurations", () => {
   it("all weapon IDs are valid strings", async () => {
-    const { WEAPON_CONFIGS } = await import("../client/src/game/WeaponSystem.js");
+    const { WEAPON_CONFIGS } = await import("../frontend/src/game/WeaponSystem.js");
     expect(Object.keys(WEAPON_CONFIGS).length).toBeGreaterThan(0);
     Object.values(WEAPON_CONFIGS).forEach(cfg => {
       expect(typeof cfg.id).toBe("string");
@@ -203,12 +203,12 @@ describe("Weapon configurations", () => {
   });
 
   it("shotgun has pellets defined", async () => {
-    const { WEAPON_CONFIGS } = await import("../client/src/game/WeaponSystem.js");
+    const { WEAPON_CONFIGS } = await import("../frontend/src/game/WeaponSystem.js");
     expect(WEAPON_CONFIGS.SG_S686.pellets).toBe(9);
   });
 
   it("sniper rifles have high damage", async () => {
-    const { WEAPON_CONFIGS } = await import("../client/src/game/WeaponSystem.js");
+    const { WEAPON_CONFIGS } = await import("../frontend/src/game/WeaponSystem.js");
     expect(WEAPON_CONFIGS.SR_AWM.damage).toBeGreaterThanOrEqual(100);
     expect(WEAPON_CONFIGS.SR_KAR98.damage).toBeGreaterThanOrEqual(70);
   });

@@ -2,6 +2,11 @@
 
 Welcome to the Manus game repository — a lightweight, web-native battle experience built with React, Three.js, and a small Node backend. This README is written for players, contributors, and maintainers.
 
+Folder layout
+- `frontend/` — Vite + React client
+- `backend/` — Express, tRPC, Socket.IO, and database/server logic
+- `shared/` — code shared by both sides
+
 Features
 - Fast-paced arena combat with weapons, recoil, and particle effects
 - Responsive HUD and keyboard/mouse controls
@@ -67,7 +72,7 @@ Production checklist (quick)
 - [ ] Add monitoring (Sentry) and metrics
 
 Environment variables
-See `.env.example` for required variables. Key names used by the server are in `server/_core/env.ts`.
+See `.env.example` for required variables. Key names used by the backend are in `backend/_core/env.ts`.
 
 Deployment notes
 - For a direct Vercel deploy, this repo is configured as a static SPA via [vercel.json](vercel.json). That means the menu/game shell can deploy from one box, but backend features such as tRPC auth, multiplayer sockets, database-backed stats, voice transcription, and storage proxy will not run on Vercel unless you move them to a separate backend.
