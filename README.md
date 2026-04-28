@@ -79,6 +79,22 @@ Deployment notes
 - The server is bundled with esbuild to `dist/` and expects `NODE_ENV=production` when you deploy on a Node host or container.
 - For scaling sockets, use Redis adapter for Socket.IO and run multiple Node instances behind a load balancer.
 
+Frontend deploy to Vercel
+1. Push your latest code to GitHub.
+2. In Vercel, click `New Project` and import this repository.
+3. Keep the root directory as the repo root, or set it to `frontend/` if Vercel asks for a subdirectory.
+4. Use the default build command from `vercel.json` or set `pnpm build`.
+5. Set the output directory to `dist/public`.
+6. Add these environment variables in the Vercel project settings:
+	- `VITE_API_BASE_URL` = your Render backend public URL, for example `https://your-backend.onrender.com`
+	- `VITE_WS_URL` = the same backend public URL, for example `https://your-backend.onrender.com`
+7. Deploy.
+
+Where to add the domain
+- Add the backend domain in Vercel under `Project` -> `Settings` -> `Environment Variables` using `VITE_API_BASE_URL` and `VITE_WS_URL`.
+- If you also want a custom frontend domain, add it in Vercel under `Project` -> `Settings` -> `Domains`.
+- If your backend uses cookies or auth, make sure the backend domain is HTTPS and that the backend is configured to accept requests from your Vercel frontend domain.
+
 License
 - MIT
 
