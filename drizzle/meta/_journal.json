@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1776955540563,
+      "tag": "0000_loose_falcon",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1776955708197,
+      "tag": "0001_unusual_shotgun",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1776955745791,
+      "tag": "0002_bored_moon_knight",
+      "breakpoints": true
+    }
+  ]
+}
